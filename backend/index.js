@@ -4,6 +4,7 @@ import "dotenv/config";
 import workoutRouter from "./routes/workoutRoute.js";
 
 const app = express();
+app.use(express.json());
 
 app.use(workoutRouter);
 
