@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const Workout = new mongoose.Schema(
+const WorkoutSchema = new mongoose.Schema(
   {
     title: String,
     weight: Number,
@@ -11,4 +11,4 @@ const Workout = new mongoose.Schema(
   },
 );
 
-export const workout = mongoose.model("workout", Workout);
+export const Workout = mongoose.model("workout", WorkoutSchema);
