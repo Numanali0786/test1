@@ -7,6 +7,8 @@ const WorkoutForm = () => {
     weight: "",
   });
 
+  const [error, setError] = useState(false);
+
   const { workouts, dispatch } = useWorkoutContext();
   console.log(workout);
 
@@ -26,7 +28,11 @@ const WorkoutForm = () => {
       body: JSON.stringify(workout),
     });
     const data = await res.json();
-    if (res.ok) dispatch({ type: "ADD", payload: data });
+    if (!res.ok) setError(data);
+    if (res.ok) {
+      dispatch({ type: "ADD", payload: data });
+      setError(null);
+    }
   };
   return (
     <form>
@@ -66,6 +72,7 @@ const WorkoutForm = () => {
           onChange={handleChange}
         />
       </div>
+      <p>{error && error.error}</p>
 
       <button
         onClick={handleSubmit}
