@@ -2,9 +2,11 @@ import express from "express";
 import mongoose from "mongoose";
 import "dotenv/config";
 import workoutRouter from "./routes/workoutRoute.js";
+import cors from "cors";
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 app.use(workoutRouter);
 
